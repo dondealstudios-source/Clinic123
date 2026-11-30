@@ -1,6 +1,8 @@
-import { afterAll, beforeEach, describe, expect, it } from "vitest";
+import { afterAll, beforeEach, describe, expect, it, vi } from "vitest";
 import * as clinic from "../src/lib/clinic";
 import { closeDb, sql } from "../src/lib/db";
+import { sendWhatsApp } from "../src/lib/integrations/whatsapp";
+import { formatLongDate } from "../src/lib/utils";
 import { day, insertStarted, resetDb } from "./helpers/db";
 
 const person = (n: number, over: Partial<clinic.NewAppointment> = {}): clinic.NewAppointment => ({
@@ -36,6 +38,37 @@ describe("defaults", () => {
 });
 
 describe("booking and capacity", () => {
+  it("sends each public booking's own slot to the verified WhatsApp test recipient", async () => {
+    const patient = person(1);
+    vi.stubEnv("NODE_ENV", "development");
+    vi.stubEnv("WHATSAPP_PHONE_NUMBER_ID", "123456");
+    vi.stubEnv("WHATSAPP_ACCESS_TOKEN", "test-token");
+    vi.stubEnv("WHATSAPP_TEST_RECIPIENT", `+91${patient.phone}`);
+    vi.stubEnv("WHATSAPP_TEMPLATE_BOOKING_PENDING", "");
+    const request = vi.spyOn(globalThis, "fetch").mockImplementation(async () => Response.json({ messages: [{ id: "wamid.test" }] }));
+
+    try {
+      for (const [slot, time] of [["09:00", "9:00 AM"], ["10:00", "10:00 AM"]]) {
+        const booking = await clinic.createAppointment({ ...patient, slotId: `${day(10)}_${slot}` });
+        if (!booking.ok) throw new Error(booking.error);
+        const message = booking.outbox.find((m) => m.audience === "PATIENT")!;
+        expect(await sendWhatsApp(message)).toMatchObject({ status: "SENT" });
+        const body = JSON.parse(String(request.mock.lastCall?.[1]?.body));
+        expect(body).toMatchObject({ type: "text", to: `91${patient.phone}` });
+        expect(body.text.body).toContain(`Appointment ID: ${booking.data.id}`);
+        expect(body.text.body).toContain(`Date: ${formatLongDate(day(10))}\nTime: ${time}`);
+      }
+
+      const otherBooking = await clinic.createAppointment(person(2));
+      if (!otherBooking.ok) throw new Error(otherBooking.error);
+      expect(await sendWhatsApp(otherBooking.outbox.find((m) => m.audience === "PATIENT")!)).toMatchObject({ status: "SKIPPED" });
+      expect(request).toHaveBeenCalledTimes(2);
+    } finally {
+      request.mockRestore();
+      vi.unstubAllEnvs();
+    }
+  });
+
   it("books a slot and lowers the places left", async () => {
     const id = `${day(10)}_09:00`;
     const before = (await left(day(10), id))!;
@@ -205,11 +238,13 @@ describe("blocking dates", () => {
     const date = day(14);
     const a = must(await clinic.createAppointment(person(1, { slotId: `${date}_09:00` })));
     const b = must(await clinic.createAppointment(person(2, { slotId: `${date}_10:00` })));
-    const target = `${day(15)}_09:00`;
+    // day() advances Sundays to Monday, so use a two-day gap to keep the dates distinct.
+    const targetDate = day(16);
+    const target = `${targetDate}_09:00`;
     const out = must(await clinic.blockDate(date, "Holiday", "admin", { [a.id]: target, [b.id]: null }));
-    expect(out.moved).toEqual([{ id: a.id, to: `${day(15)} 09:00` }]);
+    expect(out.moved).toEqual([{ id: a.id, to: `${targetDate} 09:00` }]);
     expect(out.flagged).toEqual([b.id]);
-    expect((await clinic.getAppointment(a.id))!.date).toBe(day(15));
+    expect((await clinic.getAppointment(a.id))!.date).toBe(targetDate);
     expect((await clinic.getAppointment(b.id))!.needsAttention).toBe(true);
   });
 });

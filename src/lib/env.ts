@@ -24,6 +24,7 @@ const schema = z.object({
   // WhatsApp Business (Meta Cloud API)
   WHATSAPP_PHONE_NUMBER_ID: optional,
   WHATSAPP_ACCESS_TOKEN: optional,
+  WHATSAPP_TEST_RECIPIENT: optional,
   WHATSAPP_API_VERSION: withDefault("v21.0"),
   WHATSAPP_TEMPLATE_LANGUAGE: withDefault("en"),
   ADMIN_WHATSAPP_NUMBER: optional,

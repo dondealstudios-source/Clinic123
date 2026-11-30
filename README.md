@@ -36,6 +36,8 @@ npm run dev         # terminal 2, then open http://localhost:3000 and sign in at
 
 The first sign-in with `ADMIN_USERNAME` / `ADMIN_PASSWORD` creates the first **owner** account (the password is stored hashed). After that, manage accounts in **Admin > Admin accounts** and remove those two settings.
 
+If PostgreSQL cannot initialize inside a synced Windows folder, set `LOCAL_DB_DIR` in `.env.local` to an absolute path outside that folder. If the Cloudflare development runtime fails to start, set `NEXT_DEV_SKIP_CLOUDFLARE=1` in the same file to run the app with plain Next.js.
+
 ## Set up Supabase (production database)
 
 1. Create a project at https://supabase.com.
@@ -59,6 +61,12 @@ Every connection is optional. With no setting the website still works, the featu
 | Reminder scheduler | Reminders about two hours before a confirmed appointment | `CRON_SECRET` |
 
 Without storage settings, photo upload saves to `public/uploads/` on your computer and is refused on Cloudflare. Without Turnstile, the booking form is protected only by rate limits.
+
+### Test a WhatsApp appointment locally
+
+In [Meta's WhatsApp API Setup](https://developers.facebook.com/documentation/business-messaging/whatsapp/get-started), select Meta's test sender and verify your own WhatsApp number as a recipient. In `.env.local`, set `WHATSAPP_PHONE_NUMBER_ID` to the test sender's Phone Number ID, `WHATSAPP_ACCESS_TOKEN` to the access token, and `WHATSAPP_TEST_RECIPIENT` to your verified number with `+` and the country code. Leave the template names blank for this test and restart `npm run dev` after editing the file.
+
+Send a WhatsApp message from your verified phone to the test sender to open the 24-hour reply window. Open `http://localhost:3000/book`, choose a date and time, and submit the booking with your verified number and fictional patient details. Repeat with another available time to check that the message reflects the new slot. If you set `WHATSAPP_TEST_RECIPIENT`, development sends skip other recipients.
 
 ### WhatsApp templates
 

@@ -32,15 +32,20 @@ export async function sendWhatsApp(m: Outgoing): Promise<SendResult> {
   if (!e.WHATSAPP_PHONE_NUMBER_ID || !e.WHATSAPP_ACCESS_TOKEN) return { status: "SKIPPED", error: "WhatsApp is not configured" };
   if (!m.phone) return { status: "SKIPPED", error: "No recipient number" };
 
+  const to = toWhatsappNumber(m.phone);
+  if (process.env.NODE_ENV === "development" && e.WHATSAPP_TEST_RECIPIENT && to !== toWhatsappNumber(e.WHATSAPP_TEST_RECIPIENT)) {
+    return { status: "SKIPPED", error: "Recipient does not match the configured WhatsApp test number" };
+  }
+
   const template = process.env[`WHATSAPP_TEMPLATE_${m.event}`]?.trim();
   const body = template
     ? {
         messaging_product: "whatsapp",
-        to: toWhatsappNumber(m.phone),
+        to,
         type: "template",
         template: { name: template, language: { code: e.WHATSAPP_TEMPLATE_LANGUAGE }, components: [{ type: "body", parameters: m.params.map((text) => ({ type: "text", text: param(text) })) }] },
       }
-    : { messaging_product: "whatsapp", recipient_type: "individual", to: toWhatsappNumber(m.phone), type: "text", text: { preview_url: true, body: m.text } };
+    : { messaging_product: "whatsapp", recipient_type: "individual", to, type: "text", text: { preview_url: true, body: m.text } };
 
   try {
     const res = await fetch(`https://graph.facebook.com/${e.WHATSAPP_API_VERSION}/${e.WHATSAPP_PHONE_NUMBER_ID}/messages`, {
