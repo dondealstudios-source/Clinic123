@@ -1,3 +1,4 @@
+import { SubmitButton } from "@/components/admin/SubmitButton";
 import { deleteTypeAction, saveTypeAction, toggleTypeAction } from "@/actions/admin";
 import { requireOwner } from "@/lib/admin-auth";
 import { listTypes, typeUsage } from "@/lib/clinic";
@@ -26,11 +27,11 @@ export default async function TypesPage({ searchParams }: { searchParams: SP }) 
               <form action={toggleTypeAction}>
                 <input type="hidden" name="id" value={t.id} />
                 <input type="hidden" name="active" value={String(!t.active)} />
-                <button className={`${btnPlain} h-9`}>{t.active ? "Deactivate" : "Activate"}</button>
+                <SubmitButton className={`${btnPlain} h-9`} pendingText="Working…">{t.active ? "Deactivate" : "Activate"}</SubmitButton>
               </form>
               <form action={deleteTypeAction}>
                 <input type="hidden" name="id" value={t.id} />
-                <button className={`${btnDanger} h-9`} aria-label={`Delete ${t.name}`}>Delete</button>
+                <SubmitButton className={`${btnDanger} h-9`} aria-label={`Delete ${t.name}`} pendingText="Working…">Delete</SubmitButton>
               </form>
               </div>
             </div>
@@ -44,7 +45,7 @@ export default async function TypesPage({ searchParams }: { searchParams: SP }) 
                 Description
                 <input name="description" defaultValue={t.description} maxLength={200} className={`${input} mt-1`} />
               </label>
-              <button className={btnPlain}>Save</button>
+              <SubmitButton className={btnPlain} pendingText="Saving…">Save</SubmitButton>
             </form>
           </section>
         ))}
@@ -61,7 +62,7 @@ export default async function TypesPage({ searchParams }: { searchParams: SP }) 
             Description
             <input name="description" maxLength={200} className={`${input} mt-1`} />
           </label>
-          <button className={btnPrimary}>Add type</button>
+          <SubmitButton className={btnPrimary} pendingText="Saving…">Add type</SubmitButton>
         </form>
       </section>
     </>

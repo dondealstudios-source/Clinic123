@@ -2,6 +2,19 @@ import { expect, test } from "@playwright/test";
 import { CRON_SECRET } from "./helpers";
 
 test.describe("public site", () => {
+  test("phone navigation opens the treatment catalog", async ({ page }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto("/");
+    const nav = page.getByRole("navigation", { name: "Mobile navigation" });
+    await expect(nav.getByRole("link", { name: "Home" })).toBeInViewport();
+    await expect(nav.getByRole("link", { name: "Doctors" })).toBeInViewport();
+    const treatments = nav.getByRole("link", { name: "Treatments" });
+    await expect(treatments).toBeInViewport();
+    await treatments.click();
+    await expect(page.getByRole("heading", { name: "Laser and Scar Treatments" })).toBeVisible();
+    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/treatments$/);
+  });
+
   test("privacy and terms pages open", async ({ page }) => {
     for (const path of ["/privacy", "/terms", "/doctors", "/treatments"]) {
       const res = await page.goto(path);

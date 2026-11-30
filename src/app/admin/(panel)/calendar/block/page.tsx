@@ -1,3 +1,4 @@
+import { SubmitButton } from "@/components/admin/SubmitButton";
 import Link from "next/link";
 import { AlertTriangle } from "lucide-react";
 import { emergencyCloseAction, executeBlockAction } from "@/actions/admin";
@@ -139,9 +140,9 @@ export default async function BlockDatePage({ searchParams }: { searchParams: SP
             <input key={p.appointment.id} type="hidden" name={`plan_${p.appointment.id}`} value={p.target?.slotId ?? ""} />
           ))}
           {!reason && <p className="mb-3 text-sm font-semibold text-danger">Enter a reason above and press Recalculate before approving.</p>}
-          <button className={plan.length ? btnDanger : btnPrimary} disabled={!reason}>
+          <SubmitButton className={plan.length ? btnDanger : btnPrimary} disabled={!reason} pendingText="Saving…">
             Approve and block {date}
-          </button>
+          </SubmitButton>
         </form>
       </section>
 
@@ -158,9 +159,9 @@ export default async function BlockDatePage({ searchParams }: { searchParams: SP
           <input type="hidden" name="date" value={date} />
           <input type="hidden" name="reason" value={reason} />
           {!reason && <p className="mb-3 text-sm font-semibold text-danger">Enter a reason above and press Recalculate first.</p>}
-          <button className={btnDanger} disabled={!reason}>
+          <SubmitButton className={btnDanger} disabled={!reason} pendingText="Working…">
             Cancel all appointments and block {date}
-          </button>
+          </SubmitButton>
         </form>
       </section>
     </>

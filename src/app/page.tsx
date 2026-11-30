@@ -1,3 +1,4 @@
+import { publicPageMetadata } from "@/lib/public-page-metadata";
 import { HeroSection } from "@/components/home/HeroSection";
 import { TrustStats } from "@/components/home/TrustStats";
 import { AboutSection } from "@/components/home/AboutSection";
@@ -18,6 +19,10 @@ import { siteUrl } from "@/lib/site-url";
 import type { SiteSettings } from "@/lib/clinic/types";
 
 export const dynamic = "force-dynamic"; // doctors, treatments and content are edited in the admin portal
+
+export async function generateMetadata() {
+  return publicPageMetadata("/", "Dermatology and Hair Care", "Dr. Lakshmi Skin & Hair Clinic in Miyapur, Hyderabad offers skin, hair and nail consultations and treatment appointments.");
+}
 
 /** Search-engine data built only from what the clinic has saved; empty details are left out, never guessed. */
 function structuredData(site: SiteSettings, url: string) {

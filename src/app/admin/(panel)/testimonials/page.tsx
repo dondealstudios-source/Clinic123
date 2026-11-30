@@ -1,3 +1,4 @@
+import { SubmitButton } from "@/components/admin/SubmitButton";
 import { deleteTestimonialAction, saveTestimonialAction } from "@/actions/admin";
 import { requireOwner } from "@/lib/admin-auth";
 import { listTestimonials, type Testimonial } from "@/lib/content";
@@ -42,7 +43,7 @@ function TestimonialForm({ t }: { t?: Testimonial }) {
           <input type="checkbox" name="published" defaultChecked={t?.published} /> Show on the home page
         </label>
       </div>
-      <button className={btnPrimary}>{t ? "Save testimonial" : "Add testimonial"}</button>
+      <SubmitButton className={btnPrimary} pendingText="Saving…">{t ? "Save testimonial" : "Add testimonial"}</SubmitButton>
     </form>
   );
 }
@@ -79,7 +80,7 @@ export default async function TestimonialsAdminPage({ searchParams }: { searchPa
                 <TestimonialForm t={t} />
                 <form action={deleteTestimonialAction} className="mt-4 border-t border-border pt-4">
                   <input type="hidden" name="id" value={t.id} />
-                  <button className={btnDanger}>Delete testimonial</button>
+                  <SubmitButton className={btnDanger} pendingText="Working…">Delete testimonial</SubmitButton>
                 </form>
               </div>
             </details>

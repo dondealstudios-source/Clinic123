@@ -1,3 +1,4 @@
+import { SubmitButton } from "@/components/admin/SubmitButton";
 import { saveSiteSettingsAction } from "@/actions/admin";
 import { requireOwner } from "@/lib/admin-auth";
 import { getSiteSettings } from "@/lib/content";
@@ -124,7 +125,7 @@ export default async function SiteSettingsPage({ searchParams }: { searchParams:
           </div>
         </section>
 
-        <button className={btnPrimary}>Save details</button>
+        <SubmitButton className={btnPrimary} pendingText="Saving…">Save details</SubmitButton>
       </form>
     </>
   );

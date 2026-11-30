@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState, useEffect } from "react";
-import { Menu, X, Phone } from "lucide-react";
+import { Phone } from "lucide-react";
 import type { SiteSettings } from "@/lib/clinic/types";
 import { telHref } from "@/lib/site-info";
 import { cn } from "@/lib/utils";
@@ -22,7 +22,6 @@ const callBtn =
   "flex items-center gap-2 whitespace-nowrap rounded-full px-3 py-2.5 text-sm font-semibold text-ink hover:bg-sand/60 transition-colors";
 
 export function Header({ site }: { site: SiteSettings }) {
-  const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const tel = telHref(site); // null until the clinic has entered a phone number, so there is no dead Call button
 
@@ -32,20 +31,6 @@ export function Header({ site }: { site: SiteSettings }) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  useEffect(() => {
-    document.body.style.overflow = isOpen ? "hidden" : "";
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [isOpen]);
-
-  useEffect(() => {
-    if (!isOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setIsOpen(false);
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [isOpen]);
-
   return (
     <header
       className={cn(
@@ -53,10 +38,10 @@ export function Header({ site }: { site: SiteSettings }) {
         scrolled ? "bg-background/95 border-border backdrop-blur-md" : "bg-background border-transparent"
       )}
     >
-      <div className="mx-auto flex h-24 max-w-[1200px] items-center justify-between px-4 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-16 max-w-[1200px] lg:h-24 items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" className="flex items-center gap-2" aria-label="Dr. Lakshmi Skin & Hair Clinic, home">
-          <Image src="/logo-graphic.png" alt="" width={256} height={256} quality={100} className="h-[4.5rem] w-[4.5rem] object-contain shrink-0" priority />
-          <Image src="/logo-text.png" alt="Dr. Lakshmi Skin & Hair Clinic" width={180} height={56} quality={100} className="h-14 w-auto object-contain select-none" priority />
+          <Image src="/logo-graphic.png" alt="" width={256} height={256} quality={100} className="h-12 w-12 lg:h-[4.5rem] lg:w-[4.5rem] object-contain shrink-0" priority />
+          <Image src="/logo-text.png" alt="Dr. Lakshmi Skin & Hair Clinic" width={180} height={56} quality={100} className="h-10 w-auto lg:h-14 object-contain select-none" priority />
         </Link>
 
         <nav className="hidden lg:flex items-center gap-5 xl:gap-8" aria-label="Main navigation">
@@ -82,45 +67,14 @@ export function Header({ site }: { site: SiteSettings }) {
           </Link>
         </div>
 
-        <div className="flex items-center gap-1 lg:hidden">
-          <button
-            type="button"
-            className="lg:hidden flex h-11 w-11 items-center justify-center rounded-full text-ink hover:bg-sand/60"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label={isOpen ? "Close menu" : "Open menu"}
-            aria-expanded={isOpen}
-            aria-controls="mobile-menu"
-          >
-            {isOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </button>
-        </div>
       </div>
-
-      {isOpen && (
-        <div id="mobile-menu" className="lg:hidden fixed inset-0 top-24 z-40 bg-background border-t border-border">
-          <nav className="flex flex-col gap-1 p-6" aria-label="Mobile navigation">
-            {navLinks.map((link) => (
-              <Link key={link.href} href={link.href} className="rounded-xl px-4 py-3 text-lg font-semibold text-ink hover:bg-sand/60" onClick={() => setIsOpen(false)}>
-                {link.label}
-              </Link>
-            ))}
-            <div className="mt-6 flex flex-col gap-3 border-t border-border pt-6">
-              <Link href="/book" className={cn(bookBtn, "py-3 text-center")} onClick={() => setIsOpen(false)}>
-                Book appointment
-              </Link>
-              <Link href="/book/treatment" className={cn(treatBtn, "justify-center py-3 text-center")} onClick={() => setIsOpen(false)}>
-                Book treatment
-              </Link>
-              {tel && (
-                <a href={tel} className={cn(callBtn, "justify-center border border-border py-3")} onClick={() => setIsOpen(false)}>
-                  <Phone className="h-4 w-4" aria-hidden />
-                  Call now
-                </a>
-              )}
-            </div>
-          </nav>
-        </div>
-      )}
+      <nav className="grid grid-cols-3 border-t border-border px-2 lg:hidden" aria-label="Mobile navigation">
+        {navLinks.map((link) => (
+          <Link key={link.href} href={link.href} className="flex min-h-11 items-center justify-center rounded-lg px-1 text-center text-sm font-semibold text-ink hover:bg-sand/60">
+            {link.label}
+          </Link>
+        ))}
+      </nav>
     </header>
   );
 }

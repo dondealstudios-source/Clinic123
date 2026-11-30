@@ -1,15 +1,14 @@
+import { publicPageMetadata } from "@/lib/public-page-metadata";
 import Link from "next/link";
-import type { Metadata } from "next";
 import { listTreatments } from "@/lib/clinic";
 import { Photo } from "@/components/shared/Photo";
 
 // Treatments are edited in the admin portal, so this page is always rendered fresh.
 export const dynamic = "force-dynamic";
 
-export const metadata: Metadata = {
-  title: "Treatments",
-  description: "Hair and skin treatments at Dr. Lakshmi Skin & Hair Clinic, with the procedures offered under each.",
-};
+export async function generateMetadata() {
+  return publicPageMetadata("/treatments", "Skin, Hair and Laser Treatments", "Explore skin, hair, nail and laser services at Dr. Lakshmi Skin & Hair Clinic in Miyapur, Hyderabad.");
+}
 
 export default async function TreatmentsPage() {
   const treatments = await listTreatments({ publishedOnly: true });

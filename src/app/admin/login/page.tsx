@@ -1,3 +1,4 @@
+import { SubmitButton } from "@/components/admin/SubmitButton";
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import { adminLogin } from "@/actions/admin";
@@ -23,9 +24,9 @@ export default async function LoginPage({ searchParams }: { searchParams: SP }) 
           Password
           <input name="password" type="password" autoComplete="current-password" required className={`${input} mt-1 w-full`} />
         </label>
-        <button type="submit" className={`${btnPrimary} w-full`}>
+        <SubmitButton className={`${btnPrimary} w-full`} pendingText="Signing in…">
           Sign in
-        </button>
+        </SubmitButton>
       </form>
     </div>
   );

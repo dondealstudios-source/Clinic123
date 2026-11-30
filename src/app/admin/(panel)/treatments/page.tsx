@@ -1,3 +1,4 @@
+import { SubmitButton } from "@/components/admin/SubmitButton";
 import { deleteTreatmentAction } from "@/actions/admin";
 import { requireOwner } from "@/lib/admin-auth";
 import { listTreatments } from "@/lib/clinic";
@@ -36,7 +37,7 @@ export default async function TreatmentsAdminPage({ searchParams }: { searchPara
                 <TreatmentForm t={{ id: t.id, name: t.name, subcategories: t.subcategories, published: t.published }} />
                 <form action={deleteTreatmentAction} className="mt-4 border-t border-border pt-4">
                   <input type="hidden" name="id" value={t.id} />
-                  <button className={btnDanger}>Delete treatment</button>
+                  <SubmitButton className={btnDanger} pendingText="Working…">Delete treatment</SubmitButton>
                 </form>
               </div>
             </details>

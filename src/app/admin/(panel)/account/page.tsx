@@ -1,3 +1,4 @@
+import { SubmitButton } from "@/components/admin/SubmitButton";
 import { changePasswordAction, signOutEverywhereAction } from "@/actions/admin";
 import { requireAdminUser } from "@/lib/admin-auth";
 import { Notice, PageTitle, btnPlain, btnPrimary, card, fmtStamp, input, label, one, type SP } from "../../ui";
@@ -30,7 +31,7 @@ export default async function AccountPage({ searchParams }: { searchParams: SP }
             New password again
             <input name="confirm" type="password" required minLength={10} autoComplete="new-password" className={`${input} mt-1`} />
           </label>
-          <button className={btnPrimary}>Change password</button>
+          <SubmitButton className={btnPrimary} pendingText="Saving…">Change password</SubmitButton>
         </form>
       </section>
 
@@ -40,7 +41,7 @@ export default async function AccountPage({ searchParams }: { searchParams: SP }
         </h2>
         <p className="mt-1 text-sm text-text-secondary">Ends every session of this account on every device, including this one. Use it if you left yourself signed in somewhere shared.</p>
         <form action={signOutEverywhereAction} className="mt-4">
-          <button className={btnPlain}>Sign out of all devices</button>
+          <SubmitButton className={btnPlain} pendingText="Saving…">Sign out of all devices</SubmitButton>
         </form>
       </section>
     </>
