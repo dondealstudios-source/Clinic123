@@ -22,10 +22,7 @@ const source = Source_Sans_3({
 
 export const dynamic = "force-dynamic"; // the header and footer show contact details saved in the admin portal
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-
 export const metadata: Metadata = {
-  ...(siteUrl ? { metadataBase: new URL(siteUrl) } : {}),
   title: {
     default: `${BRAND.name} | Hair & Skin Clinic`,
     template: `%s | ${BRAND.name}`,

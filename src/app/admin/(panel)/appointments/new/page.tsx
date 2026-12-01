@@ -1,3 +1,4 @@
+import { SubmitButton } from "@/components/admin/SubmitButton";
 import Link from "next/link";
 import { createByAdmin } from "@/actions/admin";
 import { requireAdmin } from "@/lib/admin-auth";
@@ -144,7 +145,7 @@ export default async function NewAppointmentPage({ searchParams }: { searchParam
             })}
           </fieldset>
         )}
-        <button className={btnPrimary}>Book appointment</button>
+        <SubmitButton className={btnPrimary} pendingText="Saving…">Book appointment</SubmitButton>
       </form>
     </>
   );

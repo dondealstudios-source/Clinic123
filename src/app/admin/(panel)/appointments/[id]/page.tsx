@@ -1,3 +1,4 @@
+import { SubmitButton } from "@/components/admin/SubmitButton";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AlertTriangle } from "lucide-react";
@@ -130,18 +131,18 @@ export default async function AppointmentDetail({ params, searchParams }: { para
             {a.status === "PENDING" && (
               <form action={changeStatus}>
                 {hidden("confirm")}
-                <button className={btnPrimary}>Confirm appointment</button>
+                <SubmitButton className={btnPrimary} pendingText="Working…">Confirm appointment</SubmitButton>
               </form>
             )}
             {a.status === "CONFIRMED" && (
               <form action={changeStatus}>
                 {hidden("complete")}
-                <button className={btnPrimary}>Mark completed</button>
+                <SubmitButton className={btnPrimary} pendingText="Working…">Mark completed</SubmitButton>
               </form>
             )}
             <form action={changeStatus}>
               {hidden("no_show")}
-              <button className={btnPlain}>Mark no-show</button>
+              <SubmitButton className={btnPlain} pendingText="Working…">Mark no-show</SubmitButton>
             </form>
             <form action={changeStatus} className="flex flex-wrap items-end gap-2">
               {hidden("cancel")}
@@ -149,7 +150,7 @@ export default async function AppointmentDetail({ params, searchParams }: { para
                 Cancellation reason
                 <input name="reason" required className={`${input} mt-1 sm:w-64`} />
               </label>
-              <button className={btnDanger}>Cancel appointment</button>
+              <SubmitButton className={btnDanger} pendingText="Working…">Cancel appointment</SubmitButton>
             </form>
           </div>
           <p className="mt-2 text-xs text-text-secondary">Confirming messages the patient (where WhatsApp is connected) and alerts the staff. Completed and no-show can be set once the appointment time has started.</p>
@@ -165,7 +166,7 @@ export default async function AppointmentDetail({ params, searchParams }: { para
           <form action={rescheduleByAdmin} className="space-y-4">
             <input type="hidden" name="id" value={a.id} />
             <SlotPicker endpoint="/admin/api/slots" excludeId={a.id} defaultSlotId={`${a.date}_${a.startTime}`} />
-            <button className={btnPrimary}>Reschedule appointment</button>
+            <SubmitButton className={btnPrimary} pendingText="Saving…">Reschedule appointment</SubmitButton>
           </form>
         </section>
       )}
@@ -176,7 +177,7 @@ export default async function AppointmentDetail({ params, searchParams }: { para
           <p className="mb-3 text-sm text-text-secondary">Only cancelled appointments can be deleted. This permanently removes the record and its notifications and cannot be undone.</p>
           <form action={deleteAppointmentAction}>
             <input type="hidden" name="id" value={a.id} />
-            <button className={btnDanger}>Delete permanently</button>
+            <SubmitButton className={btnDanger} pendingText="Working…">Delete permanently</SubmitButton>
           </form>
         </section>
       )}

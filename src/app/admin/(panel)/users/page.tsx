@@ -1,3 +1,4 @@
+import { SubmitButton } from "@/components/admin/SubmitButton";
 import { createUserAction, resetUserPasswordAction, setUserActiveAction, setUserRoleAction } from "@/actions/admin";
 import { requireOwner } from "@/lib/admin-auth";
 import { listAdminUsers } from "@/lib/auth/users";
@@ -33,7 +34,7 @@ export default async function UsersPage({ searchParams }: { searchParams: SP }) 
               <option value="OWNER">Owner</option>
             </select>
           </label>
-          <button className={btnPrimary}>Create</button>
+          <SubmitButton className={btnPrimary} pendingText="Saving…">Create</SubmitButton>
         </form>
       </section>
 
@@ -55,12 +56,12 @@ export default async function UsersPage({ searchParams }: { searchParams: SP }) 
                 <form action={setUserActiveAction}>
                   <input type="hidden" name="id" value={u.id} />
                   <input type="hidden" name="active" value={String(!u.active)} />
-                  <button className={`${btnPlain} h-9`}>{u.active ? "Disable" : "Enable"}</button>
+                  <SubmitButton className={`${btnPlain} h-9`} pendingText="Working…">{u.active ? "Disable" : "Enable"}</SubmitButton>
                 </form>
                 <form action={setUserRoleAction}>
                   <input type="hidden" name="id" value={u.id} />
                   <input type="hidden" name="role" value={u.role === "OWNER" ? "STAFF" : "OWNER"} />
-                  <button className={`${btnPlain} h-9`}>Make {u.role === "OWNER" ? "staff" : "owner"}</button>
+                  <SubmitButton className={`${btnPlain} h-9`} pendingText="Working…">Make {u.role === "OWNER" ? "staff" : "owner"}</SubmitButton>
                 </form>
               </div>
             </div>
@@ -70,7 +71,7 @@ export default async function UsersPage({ searchParams }: { searchParams: SP }) 
                 New password for {u.username}
                 <input name="password" type="password" required minLength={10} autoComplete="new-password" className={`${input} mt-1 w-64 max-w-full`} />
               </label>
-              <button className={`${btnPlain} h-11`}>Reset password</button>
+              <SubmitButton className={`${btnPlain} h-11`} pendingText="Working…">Reset password</SubmitButton>
             </form>
           </section>
         ))}

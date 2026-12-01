@@ -1,3 +1,4 @@
+import { SubmitButton } from "@/components/admin/SubmitButton";
 import { deleteGalleryAction, saveGalleryAction } from "@/actions/admin";
 import { requireOwner } from "@/lib/admin-auth";
 import { listGallery, type GalleryItem } from "@/lib/content";
@@ -28,7 +29,7 @@ function GalleryForm({ g }: { g?: GalleryItem }) {
       <label className="flex items-center gap-2 text-sm font-semibold">
         <input type="checkbox" name="published" defaultChecked={g ? g.published : true} /> Shown on the home page
       </label>
-      <button className={btnPrimary}>{g ? "Save photo" : "Add photo"}</button>
+      <SubmitButton className={btnPrimary} pendingText="Saving…">{g ? "Save photo" : "Add photo"}</SubmitButton>
     </form>
   );
 }
@@ -72,7 +73,7 @@ export default async function GalleryAdminPage({ searchParams }: { searchParams:
                 <GalleryForm g={g} />
                 <form action={deleteGalleryAction} className="mt-4 border-t border-border pt-4">
                   <input type="hidden" name="id" value={g.id} />
-                  <button className={btnDanger}>Delete photo</button>
+                  <SubmitButton className={btnDanger} pendingText="Working…">Delete photo</SubmitButton>
                 </form>
               </div>
             </details>

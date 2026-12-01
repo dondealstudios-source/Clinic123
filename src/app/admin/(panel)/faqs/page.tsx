@@ -1,3 +1,4 @@
+import { SubmitButton } from "@/components/admin/SubmitButton";
 import { deleteFaqAction, saveFaqAction } from "@/actions/admin";
 import { requireOwner } from "@/lib/admin-auth";
 import { listFaqs, type Faq } from "@/lib/content";
@@ -20,7 +21,7 @@ function FaqForm({ f }: { f?: Faq }) {
       <label className="flex items-center gap-2 text-sm font-semibold">
         <input type="checkbox" name="published" defaultChecked={f ? f.published : true} /> Shown on the home page
       </label>
-      <button className={btnPrimary}>{f ? "Save FAQ" : "Add FAQ"}</button>
+      <SubmitButton className={btnPrimary} pendingText="Saving…">{f ? "Save FAQ" : "Add FAQ"}</SubmitButton>
     </form>
   );
 }
@@ -55,7 +56,7 @@ export default async function FaqsAdminPage({ searchParams }: { searchParams: SP
                 <FaqForm f={f} />
                 <form action={deleteFaqAction} className="mt-4 border-t border-border pt-4">
                   <input type="hidden" name="id" value={f.id} />
-                  <button className={btnDanger}>Delete question</button>
+                  <SubmitButton className={btnDanger} pendingText="Working…">Delete question</SubmitButton>
                 </form>
               </div>
             </details>

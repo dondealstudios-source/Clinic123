@@ -1,3 +1,4 @@
+import { SubmitButton } from "@/components/admin/SubmitButton";
 import Link from "next/link";
 import { unblockDateAction } from "@/actions/admin";
 import { requireOwner } from "@/lib/admin-auth";
@@ -106,7 +107,7 @@ export default async function CalendarPage({ searchParams }: { searchParams: SP 
           {info.blocked ? (
             <form action={unblockDateAction}>
               <input type="hidden" name="date" value={selected} />
-              <button className={btnPlain}>Unblock this date</button>
+              <SubmitButton className={btnPlain} pendingText="Working…">Unblock this date</SubmitButton>
             </form>
           ) : canBlock ? (
             <Link href={`/admin/calendar/block?date=${selected}`} className={btnPrimary}>

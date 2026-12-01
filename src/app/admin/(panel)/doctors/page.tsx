@@ -1,3 +1,4 @@
+import { SubmitButton } from "@/components/admin/SubmitButton";
 import { deleteDoctorAction, saveDoctorAction } from "@/actions/admin";
 import { requireOwner } from "@/lib/admin-auth";
 import { listDoctors, type Doctor } from "@/lib/clinic";
@@ -60,7 +61,7 @@ function DoctorForm({ d }: { d?: Doctor }) {
           <input type="checkbox" name="isSenior" defaultChecked={d?.isSenior} /> Senior consultant (featured on the home page)
         </label>
       </div>
-      <button className={btnPrimary}>{d ? "Save doctor" : "Add doctor"}</button>
+      <SubmitButton className={btnPrimary} pendingText="Saving…">{d ? "Save doctor" : "Add doctor"}</SubmitButton>
     </form>
   );
 }
@@ -98,7 +99,7 @@ export default async function DoctorsAdminPage({ searchParams }: { searchParams:
                 <DoctorForm d={d} />
                 <form action={deleteDoctorAction} className="mt-4 border-t border-border pt-4">
                   <input type="hidden" name="id" value={d.id} />
-                  <button className={btnDanger}>Delete doctor</button>
+                  <SubmitButton className={btnDanger} pendingText="Working…">Delete doctor</SubmitButton>
                   <p className="mt-2 text-xs text-text-secondary">A doctor with pending or confirmed appointments cannot be deleted; unpublish the profile instead.</p>
                 </form>
               </div>

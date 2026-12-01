@@ -1,5 +1,6 @@
 "use client";
 
+import { SubmitButton } from "@/components/admin/SubmitButton";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -138,10 +139,10 @@ export function AdminShell({ admin, role, logout, children }: { admin: string; r
             Signed in as {admin} ({role === "OWNER" ? "owner" : "staff"})
           </span>
           <form action={logout}>
-            <button type="submit" className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-white px-3.5 text-sm font-semibold text-ink shadow-sm hover:border-primary/30 hover:bg-sand/50">
-              <LogOut className="h-4 w-4" />
-              <span className="hidden sm:inline">Sign out</span>
-            </button>
+            <SubmitButton className="inline-flex h-10 items-center gap-2 rounded-xl border border-border bg-white px-3.5 text-sm font-semibold text-ink shadow-sm hover:border-primary/30 hover:bg-sand/50" pendingText="Signing out…">
+              <LogOut className="h-4 w-4" aria-hidden />
+              <span className="sr-only sm:not-sr-only">Sign out</span>
+            </SubmitButton>
           </form>
         </header>
         {/* the root layout already provides the page's <main> landmark */}

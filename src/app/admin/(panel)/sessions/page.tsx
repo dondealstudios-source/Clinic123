@@ -1,3 +1,4 @@
+import { SubmitButton } from "@/components/admin/SubmitButton";
 import { deleteSessionAction, saveDoctorCapacityAction, saveSessionAction, setAutoConfirmAction, toggleSessionAction, unblockDateAction, updateSlotAction } from "@/actions/admin";
 import { requireOwner } from "@/lib/admin-auth";
 import { DEFAULT_SLOT_CAPACITY, blockedReason, doctorCapacity, getData, getSettings, listBlocked, listSessions, listSlots } from "@/lib/clinic";
@@ -45,22 +46,22 @@ export default async function SessionsPage({ searchParams }: { searchParams: SP 
                     <form action={saveSessionAction} className="flex gap-2">
                       <input type="hidden" name="id" value={s.id} />
                       <input type="number" name="capacity" min={1} max={500} required defaultValue={s.capacity} aria-label={`Capacity for ${s.name}`} className={`${input} w-24`} />
-                      <button className={`${btnPlain} h-11`}>Save</button>
+                      <SubmitButton className={`${btnPlain} h-11`} pendingText="Saving…">Save</SubmitButton>
                     </form>
                   </td>
                   <td className="px-4 py-3">
                     <form action={toggleSessionAction}>
                       <input type="hidden" name="id" value={s.id} />
                       <input type="hidden" name="active" value={String(!s.active)} />
-                      <button className={`${btnPlain} h-11`}>{s.active ? "Disable" : "Enable"}</button>
+                      <SubmitButton className={`${btnPlain} h-11`} pendingText="Working…">{s.active ? "Disable" : "Enable"}</SubmitButton>
                     </form>
                   </td>
                   <td className="px-4 py-3">
                     <form action={deleteSessionAction}>
                       <input type="hidden" name="id" value={s.id} />
-                      <button className={`${btnDanger} h-11`} aria-label={`Delete ${s.name}`}>
+                      <SubmitButton className={`${btnDanger} h-11`} aria-label={`Delete ${s.name}`} pendingText="Working…">
                         Delete
-                      </button>
+                      </SubmitButton>
                     </form>
                   </td>
                 </tr>
@@ -83,7 +84,7 @@ export default async function SessionsPage({ searchParams }: { searchParams: SP 
             Capacity
             <input type="number" name="capacity" min={1} max={500} defaultValue={DEFAULT_SLOT_CAPACITY} required className={`${input} mt-1 w-28`} />
           </label>
-          <button className={btnPrimary}>Add time slot</button>
+          <SubmitButton className={btnPrimary} pendingText="Saving…">Add time slot</SubmitButton>
         </form>
       </section>
 
@@ -125,7 +126,7 @@ export default async function SessionsPage({ searchParams }: { searchParams: SP 
                 <input type="hidden" name="group" value={d.group} />
                 <input type="hidden" name="date" value={date} />
                 <input type="number" name="capacity" min={1} max={1000} required defaultValue={d.capacity} aria-label={`Daily capacity for ${d.label}`} className={`${input} w-24`} />
-                <button className={`${btnPlain} h-11`}>Save</button>
+                <SubmitButton className={`${btnPlain} h-11`} pendingText="Saving…">Save</SubmitButton>
               </form>
             </li>
           ))}
@@ -164,14 +165,14 @@ export default async function SessionsPage({ searchParams }: { searchParams: SP 
                         <form action={updateSlotAction} className="flex gap-2">
                           <input type="hidden" name="slotId" value={s.id} />
                           <input type="number" name="capacity" min={Math.max(1, s.booked)} max={500} defaultValue={s.slotCapacity ?? ""} placeholder="none" aria-label={`Date limit for ${fmtTime(s.startTime)}`} className={`${input} w-24`} />
-                          <button className={`${btnPlain} h-11`}>Save</button>
+                          <SubmitButton className={`${btnPlain} h-11`} pendingText="Saving…">Save</SubmitButton>
                         </form>
                       </td>
                       <td className="px-4 py-3">
                         <form action={updateSlotAction}>
                           <input type="hidden" name="slotId" value={s.id} />
                           <input type="hidden" name="disabled" value={String(!s.disabled)} />
-                          <button className={`${btnPlain} h-11`}>{s.disabled ? "Enable" : "Disable"}</button>
+                          <SubmitButton className={`${btnPlain} h-11`} pendingText="Saving…">{s.disabled ? "Enable" : "Disable"}</SubmitButton>
                         </form>
                       </td>
                     </tr>
@@ -200,7 +201,7 @@ export default async function SessionsPage({ searchParams }: { searchParams: SP 
                   </span>
                   <form action={unblockDateAction}>
                     <input type="hidden" name="date" value={b.date} />
-                    <button className={`${btnPlain} h-9`}>Unblock</button>
+                    <SubmitButton className={`${btnPlain} h-9`} pendingText="Working…">Unblock</SubmitButton>
                   </form>
                 </li>
               ))}
@@ -216,7 +217,7 @@ export default async function SessionsPage({ searchParams }: { searchParams: SP 
             <input type="checkbox" name="autoConfirm" defaultChecked={settings.autoConfirmOnline} />
             Confirm online bookings automatically
           </label>
-          <button className={btnPlain}>Save policy</button>
+          <SubmitButton className={btnPlain} pendingText="Saving…">Save policy</SubmitButton>
         </form>
         <p className="mt-2 text-xs text-text-secondary">
           Off (default): online bookings wait as Pending until you confirm them; confirming sends the patient their confirmation message (once WhatsApp is connected). Pending bookings still hold a place in the slot.
