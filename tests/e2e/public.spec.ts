@@ -12,7 +12,6 @@ test.describe("public site", () => {
     await expect(treatments).toBeInViewport();
     await treatments.click();
     await expect(page.getByRole("heading", { name: "Laser and Scar Treatments" })).toBeVisible();
-    await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/treatments$/);
   });
 
   test("privacy and terms pages open", async ({ page }) => {

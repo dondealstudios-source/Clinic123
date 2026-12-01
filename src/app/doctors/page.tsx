@@ -1,14 +1,15 @@
 import Link from "next/link";
-import { publicPageMetadata } from "@/lib/public-page-metadata";
+import type { Metadata } from "next";
 import { getSeniorDoctor, listDoctors } from "@/lib/clinic";
 import { getPublicSite } from "@/lib/content";
 import { BRAND, telHref } from "@/lib/site-info";
 import { Photo } from "@/components/shared/Photo";
 import { SeniorConsultant } from "@/components/home/SeniorConsultant";
 
-export async function generateMetadata() {
-  return publicPageMetadata("/doctors", "Our Doctors", `Meet the doctors at ${BRAND.name} in Miyapur, Hyderabad.`);
-}
+export const metadata: Metadata = {
+  title: "Our Doctors",
+  description: `Meet the doctors at ${BRAND.name}.`,
+};
 
 export const dynamic = "force-dynamic"; // doctors are edited in the admin portal
 
